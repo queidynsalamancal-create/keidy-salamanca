@@ -1,0 +1,268 @@
+CDN Embed
+Add the following code to your HTML page.
+
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://nattie.app.n8n.cloud/webhook/707f338f-8ba6-499f-96d8-b1ed645ddcfa/chat'
+	});
+</script>
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>🛍️ Ecommerce Dispensador de perfumes - Keidy Salamanca</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #1c1c1c;  /* Fondo oscuro */
+      color: #f1f1f1;  /* Texto blanco suave */
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d4af37;  /* Dorado para el título */
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .producto {
+      border: 1px solid #333;
+      background: #2a2a2a;  /* Fondo oscuro para los productos */
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px;
+      display: inline-block;
+      width: 220px;
+      vertical-align: top;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .producto:hover {
+      transform: scale(1.05);  /* Efecto de hover */
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .producto img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .producto h3 {
+      color: #d4af37;  /* Dorado para los nombres de los productos */
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .producto p {
+      color: #f1f1f1;  /* Texto blanco para el precio */
+      font-size: 16px;
+    }
+
+    .producto button,
+    .carrito button {
+      background-color: #d4af37;  /* Botones dorados */
+      border: none;
+      color: white;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+    }
+
+    .producto button:hover,
+    .carrito button:hover {
+      background-color: #c18e28;  /* Dorado oscuro al hacer hover */
+    }
+
+    .carrito {
+      margin-top: 30px;
+      padding: 15px;
+      background: #333;  /* Fondo oscuro para el carrito */
+      border-radius: 8px;
+      text-align: left;
+      display: inline-block;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .carrito h2 {
+      color: #d4af37;  /* Dorado para el título del carrito */
+      font-size: 24px;
+    }
+
+    .carrito ul {
+      list-style: none;
+      padding: 0;
+      color: #f1f1f1;
+    }
+
+    .carrito li {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .carrito p {
+      color: #f1f1f1;
+      font-size: 18px;
+    }
+
+    .carrito button.vaciar {
+      background-color: #dc3545;  /* Rojo para vaciar el carrito */
+      margin-top: 10px;
+    }
+
+    .carrito button.vaciar:hover {
+      background-color: #c82333;  /* Rojo más oscuro */
+    }
+
+    .carrito button.finalizar {
+      background-color: #007bff;  /* Azul para el botón de finalizar compra */
+      margin-top: 10px;
+      color: white;
+    }
+
+    .carrito button.finalizar:hover {
+      background-color: #0056b3;  /* Azul más oscuro */
+    }
+  </style>
+</head>
+<body>
+  <h1> ☘️ Ecommerce Dispensador de perfumes - Keidy Salamanca</h1>
+
+  <div id="productos"></div>
+
+  <div class="carrito">
+    <h2>🧾 Carrito de Compras</h2>
+    <ul id="lista-carrito"></ul>
+    <p><strong>Total: $<span id="total">0.00</span></strong></p>
+    <button class="vaciar" onclick="vaciarCarrito()">🧼 Vaciar Carrito</button>
+  </div>
+
+  <script>
+    const productos = [
+      {
+        id: 1,
+        nombre: "carolina herrera good girl",
+        precio: 25.00,
+        imagen: "https://media.falabella.com/falabellaCO/30299674_2/w=800,h=800,fit=pad"
+      },
+      {
+        id: 2,
+        nombre: "la vida es bella",
+        precio: 18.00,
+        imagen: "https://attoperfumes.com.co/cdn/shop/products/LaVieEstBelle.jpg?v=1649788199"
+      },
+      {
+        id: 3,
+        nombre: "cloud ariana grande",
+        precio: 30.00,
+        imagen: "https://media.falabella.com/falabellaCO/73141703_1/w=800,h=800,fit=pad"
+      },
+      {
+        id: 4,
+        nombre: "Haramain Amber oud",
+        precio: 18.00,
+        imagen: "https://attoperfumes.com.co/cdn/shop/files/Al-Haramain-Amber-Oud-Gold-Edition-60-ml.png?v=1707501230"
+      },
+      {
+        id: 5,
+        nombre: "Ahli",
+        precio: 22.00,
+        imagen: "https://envioacasa.com.co/cdn/shop/files/Perfume_Ahli_Karpos_edp_ENVIOACASA.CO_ENVIO_A_CASA_04.jpg?v=1749266841&width=1946"
+      }
+    ];
+
+    const carrito = [];
+
+    const contenedorProductos = document.getElementById("productos");
+    const listaCarrito = document.getElementById("lista-carrito");
+    const totalCarrito = document.getElementById("total");
+
+    function mostrarProductos() {
+      productos.forEach(prod => {
+        const div = document.createElement("div");
+        div.className = "producto";
+        div.innerHTML = `
+          <img src="${prod.imagen}" alt="${prod.nombre}">
+          <h3>${prod.nombre}</h3>
+          <p>Precio: $${prod.precio.toFixed(2)}</p>
+          <button onclick="agregarAlCarrito(${prod.id})">Agregar al carrito</button>
+        `;
+        contenedorProductos.appendChild(div);
+      });
+    }
+
+    function agregarAlCarrito(id) {
+      const productoExistente = carrito.find(p => p.id === id);
+      if (productoExistente) {
+        productoExistente.cantidad++;
+      } else {
+        const producto = productos.find(p => p.id === id);
+        carrito.push({ ...producto, cantidad: 1 });
+      }
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      listaCarrito.innerHTML = "";
+      let total = 0;
+      let totalItems = 0;
+
+      carrito.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.nombre} x${item.cantidad} - $${(item.precio * item.cantidad).toFixed(2)}`;
+        listaCarrito.appendChild(li);
+        total += item.precio * item.cantidad;
+        totalItems += item.cantidad;
+      });
+
+      totalCarrito.textContent = total.toFixed(2);
+      actualizarTituloCarrito(totalItems);
+    }
+
+    function actualizarTituloCarrito(cantidad) {
+      const titulo = document.querySelector(".carrito h2");
+      titulo.textContent = `🧾 Carrito de Compras (${cantidad})`;
+    }
+
+    function vaciarCarrito() {
+      if (confirm("¿Estás seguro de que quieres vaciar el carrito?")) {
+        carrito.length = 0;
+        actualizarCarrito();
+      }
+    }
+
+    function finalizarCompra() {
+      if (carrito.length === 0) {
+        alert("El carrito está vacío. Agrega productos antes de finalizar la compra.");
+        return;
+      }
+
+      alert("🎉 ¡Gracias por tu compra! En breve recibirás un correo de confirmación.");
+      carrito.length = 0;
+      actualizarCarrito();
+    }
+
+    const botonFinalizar = document.createElement("button");
+    botonFinalizar.textContent = "✅ Finalizar Compra";
+    botonFinalizar.classList.add("finalizar");
+    botonFinalizar.onclick = finalizarCompra;
+
+    document.querySelector(".carrito").appendChild(botonFinalizar);
+
+    mostrarProductos();
+  </script>
+</body>
+</html>
